@@ -1,12 +1,24 @@
 import os
 from google import genai
 from google.genai import types
+import time
+from google.genai.errors import APIError
+
+def send_with_retry(chat, message, retries=3, delay=2):
+    for attempt in range(retries):
+        try:
+            return chat.send_message(message)
+        except APIError as e:
+            if e.code == 503 and attempt < retries - 1:
+                time.sleep(delay * (attempt + 1))
+            else:
+                raise
 
 class AIStudyBuddy:
     """
     The core AI engine, updated to handle both one-off requests and multi-turn chat.
     """
-    def __init__(self, model_name='gemini-2.5-pro'):
+    def __init__(self, model_name='gemini-3.5-flash-lite'):
         self.model = model_name
         self.client = None
         self.chat_session = None # New attribute to hold the active chat
@@ -15,7 +27,7 @@ class AIStudyBuddy:
         api_key = os.getenv("GEMINI_API_KEY") 
         if not api_key:
             # Placeholder for the key you provided earlier.
-            api_key = "AIzaSyBoBlg2a6MeofB8u8UJLwEg0KC_JfGDiac"
+            api_key = "AQ.Ab8RN6IgO4K0w48ggfnONJFV8vnFs-XKWWvFBbnT8s4qgo90yQ"
 
         if not api_key:
             print("Error: API key is missing. Cannot initialize the client.")
