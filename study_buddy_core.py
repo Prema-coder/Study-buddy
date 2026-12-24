@@ -27,7 +27,7 @@ class AIStudyBuddy:
         api_key = os.getenv("GEMINI_API_KEY") 
         if not api_key:
             # Placeholder for the key you provided earlier.
-            api_key = "AQ.Ab8RN6IgO4K0w48ggfnONJFV8vnFs-XKWWvFBbnT8s4qgo90yQ"
+            api_key = "AQ.Ab8RN6LySiMuJYl8eVzaUqFDysSuXcPCElqOHfxs-DV0CyS8sQ"
 
         if not api_key:
             print("Error: API key is missing. Cannot initialize the client.")
